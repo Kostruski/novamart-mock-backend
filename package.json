@@ -1,0 +1,13 @@
+{
+  "name": "novamart-mock-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic mock webhook backend for the NovaMart ElevenAgents lab",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/handlers.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
