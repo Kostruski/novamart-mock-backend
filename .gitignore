@@ -1,3 +1,9 @@
+# Claude Code local files
+.claude/
+
+# Vercel
+.vercel
+
 # Logs
 logs
 *.log
