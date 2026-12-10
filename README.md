@@ -12,6 +12,9 @@ Runs as Vercel serverless functions (one file in `api/` per endpoint), Node.js E
 | `/api/lookup_order` | `{order_id}` | order object, or HTTP 200 `{status:"not_found", order_id}`; 400 if `order_id` missing |
 | `/api/verify_identity` | `{account_number, postcode}` | HTTP 200 `{success:true, customer_name, account_number}` or HTTP 200 `{success:false}` |
 | `/api/update_shipping_address` | `{account_number, order_id, new_address}` | `{success:true, order_id, new_address, updated_at}`; 400 if a field is missing |
+| `/api/create_handoff` | `{reason, conversation_id, customer_name?, account_number?, summary?}` | `{success:true, ticket_id, created_at, message}`; 400 if `reason` or `conversation_id` is missing |
+
+`create_handoff` returns the full handoff text in `message` so it can be shown in a demo. The account number appears as its last 3 digits only.
 
 Failed verification is deliberately HTTP 200 with `success:false`, so the agent workflow must branch on `success` with an expression edge.
 
