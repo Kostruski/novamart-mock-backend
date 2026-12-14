@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaMart Support</title>
+  <meta name="description" content="Demo storefront for the NovaMart support assistant (ElevenAgents partner lab).">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #5b6577;
+      --brand: #2792dc;
+      --brand-dark: #1b6fa8;
+      --accent: #9ce6e6;
+      --bg: #f6f9fc;
+      --card: #ffffff;
+      --line: #e3e9f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    a { color: var(--brand-dark); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    header { background: var(--card); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--ink); }
+    .brand img { width: 36px; height: 36px; }
+    nav { display: flex; gap: 22px; font-size: 0.95rem; color: var(--muted); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--brand) 0%, #3fb2d8 55%, var(--accent) 100%);
+      color: #fff;
+      padding: 64px 0 72px;
+      overflow: hidden;
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .hero h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 14px; }
+    .hero p { font-size: 1.1rem; margin: 0 0 22px; opacity: 0.95; max-width: 34ch; }
+    .hint {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 16px; border-radius: 999px; font-weight: 600;
+    }
+    .hero-art { justify-self: center; width: 100%; max-width: 340px; }
+
+    section { padding: 48px 0; }
+    h2 { font-size: 1.5rem; margin: 0 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+
+    .helps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .help { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .help svg { width: 32px; height: 32px; color: var(--brand); }
+    .help h3 { font-size: 1rem; margin: 10px 0 4px; }
+    .help p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .product .art { background: #eef6fc; display: grid; place-items: center; height: 140px; }
+    .product .art svg { width: 72px; height: 72px; color: var(--brand-dark); }
+    .product .info { padding: 14px 16px 18px; }
+    .product h3 { font-size: 1rem; margin: 0 0 2px; }
+    .product .tag { color: var(--muted); font-size: 0.88rem; margin: 0 0 8px; }
+    .price { font-weight: 700; }
+
+    .demo { background: var(--card); border: 1px dashed var(--brand); border-radius: 14px; padding: 20px 22px; }
+    .demo h2 { font-size: 1.15rem; }
+    .demo table { border-collapse: collapse; margin-top: 8px; font-size: 0.95rem; }
+    .demo td, .demo th { text-align: left; padding: 4px 18px 4px 0; }
+    .demo th { color: var(--muted); font-weight: 600; }
+    code { background: #eef3f8; padding: 1px 6px; border-radius: 6px; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 96px; color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 820px) {
+      nav { display: none; }
+      .hero .wrap { grid-template-columns: 1fr; }
+      .hero-art { max-width: 220px; }
+      .helps, .products { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.9rem; }
+      .helps, .products { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/"><img src="logo.svg" alt="">NovaMart</a>
+      <nav>
+        <span>Audio</span>
+        <span>Smart Home</span>
+        <span>Returns</span>
+        <span>Help</span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Questions about your order? Ask Eva.</h1>
+        <p>Our virtual assistant tracks orders, changes delivery addresses, checks returns and helps you pick the right product, by voice or chat.</p>
+        <span class="hint">Open the assistant in the bottom-right corner &#8600;</span>
+      </div>
+      <!-- Simple chat-bubble illustration, drawn inline so the page has no image dependencies. -->
+      <svg class="hero-art" viewBox="0 0 320 240" role="img" aria-label="Chat with the NovaMart assistant">
+        <rect x="20" y="30" width="200" height="70" rx="22" fill="#ffffff" opacity="0.95"/>
+        <path d="M60 100 l-14 26 l36 -26z" fill="#ffffff" opacity="0.95"/>
+        <rect x="44" y="52" width="120" height="10" rx="5" fill="#2792dc"/>
+        <rect x="44" y="72" width="80" height="10" rx="5" fill="#9ce6e6"/>
+        <rect x="110" y="128" width="190" height="62" rx="22" fill="#14213d" opacity="0.85"/>
+        <path d="M262 190 l14 24 l-34 -24z" fill="#14213d" opacity="0.85"/>
+        <rect x="134" y="148" width="110" height="9" rx="4.5" fill="#9ce6e6"/>
+        <rect x="134" y="166" width="140" height="9" rx="4.5" fill="#ffffff" opacity="0.8"/>
+        <circle cx="262" cy="56" r="26" fill="#9ce6e6"/>
+        <path d="M252 56 h20 M262 46 v20" stroke="#14213d" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>What Eva can help with</h2>
+      <p class="sub">Account-specific requests need a quick identity check first.</p>
+      <div class="helps">
+        <div class="help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+          <h3>Order status</h3>
+          <p>Where your order is and when it arrives.</p>
+        </div>
+        <div class="help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <h3>Address changes</h3>
+          <p>Send a pending order to a new address.</p>
+        </div>
+        <div class="help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>
+          <h3>Returns &amp; warranty</h3>
+          <p>Check if an item can go back or is under warranty.</p>
+        </div>
+        <div class="help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>
+          <h3>Product advice</h3>
+          <p>Prices, features and recommendations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <h2>Popular right now</h2>
+      <p class="sub">Prices in US dollars, excluding tax.</p>
+      <div class="products">
+        <div class="product">
+          <div class="art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 38V32a20 20 0 0 1 40 0v6"/><rect x="8" y="36" width="10" height="16" rx="4"/><rect x="46" y="36" width="10" height="16" rx="4"/></svg>
+          </div>
+          <div class="info">
+            <h3>Nova Headphones X1</h3>
+            <p class="tag">Noise cancelling, 30 h battery</p>
+            <span class="price">$149</span>
+          </div>
+        </div>
+        <div class="product">
+          <div class="art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="22" cy="26" r="8"/><path d="M22 34v14"/><circle cx="42" cy="26" r="8"/><path d="M42 34v14"/></svg>
+          </div>
+          <div class="info">
+            <h3>Nova Buds Air</h3>
+            <p class="tag">True wireless, 32 h with case</p>
+            <span class="price">$89</span>
+          </div>
+        </div>
+        <div class="product">
+          <div class="art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="18" y="10" width="28" height="44" rx="10"/><circle cx="32" cy="38" r="7"/><circle cx="32" cy="20" r="2.5"/></svg>
+          </div>
+          <div class="info">
+            <h3>Nova Smart Speaker Mini</h3>
+            <p class="tag">Voice assistant, runs your smart home</p>
+            <span class="price">$79</span>
+          </div>
+        </div>
+        <div class="product">
+          <div class="art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M32 8a16 16 0 0 0-9 29c2 1.5 3 3.5 3 6v3h12v-3c0-2.5 1-4.5 3-6A16 16 0 0 0 32 8z"/><path d="M26 52h12M28 57h8"/></svg>
+          </div>
+          <div class="info">
+            <h3>Nova Smart Bulb Color</h3>
+            <p class="tag">16 million colors, 800 lumens</p>
+            <span class="price">$19</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <div class="demo">
+        <h2>Demo details</h2>
+        <p class="sub" style="margin-bottom: 4px">This is a test store. Use these made-up details with the assistant.</p>
+        <table>
+          <tr><th>Account</th><th>Postcode</th><th>Name</th></tr>
+          <tr><td><code>10000001</code></td><td><code>94107</code></td><td>Jordan Rivera</td></tr>
+          <tr><td><code>10000002</code></td><td><code>10001</code></td><td>Sam Patel</td></tr>
+        </table>
+        <table>
+          <tr><th>Order</th><th>Status</th></tr>
+          <tr><td><code>12345</code></td><td>Shipped</td></tr>
+          <tr><td><code>67890</code></td><td>Processing</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      NovaMart is a fictional store built for the ElevenAgents partner lab. No real orders, accounts or payments.
+    </div>
+  </footer>
+
+  <elevenlabs-convai agent-id="agent_8601m98ns5vbffpa0qa17ktc3e2g"></elevenlabs-convai>
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>
