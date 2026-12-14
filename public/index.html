@@ -229,7 +229,11 @@
     </div>
   </footer>
 
-  <elevenlabs-convai agent-id="agent_8601m98ns5vbffpa0qa17ktc3e2g"></elevenlabs-convai>
+  <!-- Live widget conversations don't get the agent's placeholder defaults, so pass the starting values for every workflow variable here. -->
+  <elevenlabs-convai
+    agent-id="agent_8601m98ns5vbffpa0qa17ktc3e2g"
+    dynamic-variables='{"transfer_number": "+12025550123", "is_verified": false, "customer_name": "", "account_number": "", "verify_attempts": 0, "pending_intent": "", "order_status": "", "order_misses": 0, "address_updated": false, "handoff_ticket_id": ""}'
+  ></elevenlabs-convai>
   <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 </body>
 </html>
