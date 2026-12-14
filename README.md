@@ -30,6 +30,10 @@ Failed verification is deliberately HTTP 200 with `success:false`, so the agent 
 | 12345 | shipped (Nova Headphones X1) |
 | 67890 | processing (Nova Smart Speaker Mini x2) |
 
+## Demo page
+
+`public/index.html` is a small fictional NovaMart storefront with the ElevenLabs widget embedded (agent `agent_8601m98ns5vbffpa0qa17ktc3e2g`). It is served at the deployment root, next to the API.
+
 ## Development
 
 ```bash
